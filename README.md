@@ -1,6 +1,6 @@
 # FitFind-Backend
 
-FastAPI backend for [FitFind](TODO-link), an Android app for sports facility recommendation and player-to-lobby matching in Muntinlupa City. Thesis project at FEU Alabang | **FOR ARCHIVING PURPOSES ONLY**
+FastAPI backend for [FitFind](https://github.com/ejeyyie/fitfind), an Android app for sports facility recommendation and player-to-lobby matching in Muntinlupa City. Thesis project at FEU Alabang | **FOR ARCHIVING PURPOSES ONLY**
 
 ## Overview
 
@@ -12,12 +12,20 @@ This service handles the logic behind FitFind: it receives requests from the And
 - **Facility Recommender**: filters and ranks facilities with RB-W-KNN
 - **Player-to-Lobby Matching**: filters and ranks lobbies with CB-JS
 - **Lobby Manager**: create, view, and join lobbies
-- **Facility management (admin)**: CRUD endpoints for facility records
 - **Road distance**: a two-pass approach, a Haversine buffer first and then the Google Routes API for accurate road distance
 
 ## Tech Stack
+<div align="center">
 
-Python, FastAPI, Firebase Firestore, Google Routes API, Cloudinary <!-- TODO: confirm -->, hosted on Render.
+| Layer | Technology |
+|:---|:---|
+| Backend | Python, FastAPI, hosted on Render |
+| Maps and Routing | Google Maps SDK, Google Routes API |
+| Database | Firebase Firestore |
+| Images | Cloudinary |
+| Design | Figma |
+
+</div>               
 
 ## Algorithms
 
@@ -30,25 +38,33 @@ Standard KNN scores every facility equally, including irrelevant ones. RB-W-KNN 
 1. **Rule-based filtering**: remove facilities that fail any hard constraint: sport type, maximum distance, or operating hours.
 2. **Weighted KNN ranking**: score the remaining facilities with a weighted distance, then return the top K (K = 3), lowest score first.
 
+<div align="center">
+
 | Feature | Weight |
 |---|---|
 | Distance | 0.50 |
 | Sport type | 0.30 |
 | Operating hours | 0.20 |
 
+</div>
+
 The weights come from a pre-survey of sports participants.
-<!--ALGO DIAGRAM-->
+<p align="center">
+<img src="images/RBWKNN.png">
+</p>
 
 ### Constraint-based Jaccard Similarity (Player-to-Lobby Matching Algorithm)
 
 1. **Constraint filtering**
-   - Hard constraints: sport type, game mode, and location (within 5 km, using Haversine distance)
-   - Soft constraints: game format and scheduled time
+   - *Hard constraints*: sport type, game mode, and location (within 5 km, using Haversine distance)
+   - *Soft constraints*: game format and scheduled time
 2. **Ranking**: surviving lobbies are sorted by skill-level gap (closest first), then by Jaccard similarity score (highest first).
 
 Skill level is deliberately kept out of the Jaccard computation, since Jaccard suits categorical attributes.
 
-<!--ALGO DIAGRAM-->
+<p align="center">
+<img src="images/CBJS.png">
+</p>
 
 ## API Endpoints
 
@@ -81,19 +97,23 @@ The algorithms were tested with simulated data, not live data, to check correctn
 
 **Facility recommendation**
 
+<div align="center">
+
 | Metric | Hybrid | Vanilla | Threshold |
 |---|---|---|---|
-| Avg Precision@3 | 0.489 | 0.456 | ≥ 0.80 (not met) |
-| Avg response time | 3.649 ms | 1.967 ms | ≤ 2000 ms (met) |
+| Avg Precision@3 | 0.489 | 0.456 | **≥ 0.80 (not met)** |
+| Avg response time | 3.649 ms | 1.967 ms | **≤ 2000 ms (met)** |
+</div>
 
 **Player-to-lobby matching**
 
+<div align="center">
+
 | Metric | Hybrid | Vanilla | Threshold |
 |---|---|---|---|
-| Filtering Accuracy | 100% | N/A | 100% (met) |
-| Top-1 Precision | 100% | 3.33% | ≥ 80% (hybrid met) |
-
-Full results are in the thesis manuscript.
+| Filtering Accuracy | 100% | N/A | **100% (met)** |
+| Top-1 Precision | 100% | 3.33% | **≥ 80% (hybrid met)** |
+</div>
 
 ### Limitations of the Evaluation
 
@@ -102,6 +122,6 @@ Full results are in the thesis manuscript.
 - Queries were simulated, not collected from real users.
 
 ## The Team That Made It Happen
-Eric V. Tividad Jr.  
+***Eric V. Tividad Jr.***  
 BSCSSE | AN 42 | FEU-Alabang  
-Project Lead & Fullstack Developer
+*Project Lead & Fullstack Developer*
