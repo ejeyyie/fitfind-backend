@@ -68,19 +68,30 @@ Skill level is deliberately kept out of the Jaccard computation, since Jaccard s
 
 ## API Endpoints
 
-<!-- TODO: list endpoints. Tip: FastAPI generates interactive docs at /docs, so you can copy from there -->
+<div align="center">
 
 | Method | Endpoint | Description |
 |---|---|---|
-| | | |
+|`def register()`|`/register` | Used for new user registration |
+|`def login()`|`/login` | Used for logging in |
+|`def get_profile()`|`/profile/{user_id}` | Gets a users profile |
+|`def get_facilities()`|`/facilities` | Gets all facilities|
+|`def add_facility()`|`/add-facility` | Adds a new facility |
+|`def edit_facility()`|`/edit-facility/{facility_id}` | Edits a registered facility |
+|`def delete_facility()`|`/delete-facility/{facility_id}` | Deletes a registered facility|
+|`def recommend_facility()`|`/recommend-facility` | Recommends a facility |
+|`def create_lobby()`|`/create-lobby` | Creates a lobby |
+|`def find_lobbies()`|`/find-lobbies` | Finds a match |
+|`def get_all_lobbies()`|`/lobbies` | Gets all available lobbies |
+|`def trigger_delete_expired()`|`/delete-expired` | Deletes expired available lobbies |
+
+</div>
 
 ## Prerequisites
 
-- Python <!-- TODO: version -->
+- Python 3.14
 - A Firebase project with a service account
 - A Google Maps Platform key with the Routes API enabled
-- Cloudinary account <!-- TODO: if used -->
-
 
 ## Evaluation
 
@@ -90,8 +101,6 @@ The algorithms were tested with simulated data, not live data, to check correctn
 
 - `eval_recommender.py`: tests Hybrid RB-W-KNN against a Vanilla Weighted KNN baseline (10 pseudo facilities, 30 queries, 5 runs each for timing)
 - `eval_matching.py`: tests Hybrid CB-JS against a Vanilla Pure Jaccard baseline (15 pseudo lobbies, 30 queries)
-
-
 
 ### Results
 
