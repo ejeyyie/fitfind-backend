@@ -1,9 +1,6 @@
 import firebase_admin
 from firebase_admin import credentials, firestore
-# TODO - Cleanups
-#      - logic checking
-#      - variable names checking
-#      
+
 
 def main():
     print("Welcome!")
