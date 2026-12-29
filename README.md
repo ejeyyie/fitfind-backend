@@ -131,6 +131,22 @@ The algorithms were tested with simulated data, not live data, to check correctn
 - Queries were simulated, not collected from real users.
 
 ## The Team That Made It Happen
+***Jerome M. Crisostomo***  
+BSCSSE | FEU-Alabang  
+*UI/UX Design & Frontend Developer*
+
+***Michael Dominic L. Liggayu***    
+BSCSSE | FEU-Alabang  
+*Documentation*  
+
+***Christina Dave K. Salvador***    
+BSCSSE | FEU-Alabang  
+*Documentation*  
+
 ***Eric V. Tividad Jr.***  
-BSCSSE | AN 42 | FEU-Alabang  
+BSCSSE | FEU-Alabang  
 *Project Lead & Fullstack Developer*
+ 
+***Jose Miguel B. Viado***    
+BSCSSE | FEU-Alabang  
+*Backend Developer*
